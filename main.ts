@@ -30,6 +30,12 @@ function main(): void {
   if (LINE.includes("\n") || LINE.includes("\r")) {
     fail("line must be a single line");
   }
+  for (const ch of LINE) {
+    const code = ch.codePointAt(0) ?? 0;
+    if (code < 0x20 && ch !== "\t") {
+      fail("line must not contain control characters");
+    }
+  }
 
   const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
   mkdirSync(outputDir, { recursive: true });
